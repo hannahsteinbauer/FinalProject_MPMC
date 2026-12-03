@@ -1,4 +1,4 @@
-# MP-MC Sample
+# MP-MC Demonstrator
 
-This is the sample project for working along in the Database and API lessons.
-Fork this project and clone it to your machine to start working.
+- Discover new art and add them to your favourites
+- all art is provided by Victoria and Albert Museum

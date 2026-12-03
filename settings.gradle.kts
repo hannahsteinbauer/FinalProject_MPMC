@@ -22,5 +22,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "MP MC Sample"
+rootProject.name = "MP MC Demonstrator"
 include(":app")

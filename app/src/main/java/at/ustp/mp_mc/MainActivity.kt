@@ -4,21 +4,34 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
 import at.ustp.mp_mc.common.theme.MPMCSampleTheme
+import okhttp3.OkHttpClient
+import retrofit2.Retrofit
+import retrofit2.converter.gson.GsonConverterFactory
+import java.util.concurrent.TimeUnit
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
         // Instantiate dependencies
-        val mainVmFactory = MainViewModel.Companion.Factory()
+        val db = newAppDatabase(this)
+
+        val client = OkHttpClient.Builder()
+            .connectTimeout(30, TimeUnit.SECONDS)
+            .readTimeout(30, TimeUnit.SECONDS)
+            .build()
+
+        val vamRetrofit = Retrofit.Builder()
+            .baseUrl("https://api.vam.ac.uk/v2/")
+            .addConverterFactory(GsonConverterFactory.create())
+            .build()
+        val vamApi = vamRetrofit.create(VamApi::class.java)
+
+        val artRepo = ArtRepo(vamApi)
+
+        val favouriteRepo = FavouriteRepo(db.favorites())
+        val mainVmFactory = MainViewModel.Companion.Factory(favouriteRepo, artRepo)
 
         enableEdgeToEdge()
         setContent {
@@ -26,5 +39,7 @@ class MainActivity : ComponentActivity() {
                 MainScreen(vmFactory = mainVmFactory)
             }
         }
+
+
     }
 }
