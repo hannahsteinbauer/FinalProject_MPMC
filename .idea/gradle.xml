@@ -8,12 +8,13 @@
         <option name="externalProjectPath" value="$PROJECT_DIR$" />
         <option name="modules">
           <set>
-            <option value="$PROJECT_DIR$" />
-            <option value="$PROJECT_DIR$/app" />
+            <option value="$PROJECT_DIR$/../../../../FH St Pölten/WS2026/MP-MC/mp-mc-finalProject" />
+            <option value="$PROJECT_DIR$/../../../../FH St Pölten/WS2026/MP-MC/mp-mc-finalProject/app" />
           </set>
         </option>
       </GradleProjectSettings>
     </option>
+    <option name="offlineMode" value="false" />
     <option name="parallelModelFetch" value="true" />
   </component>
 </project>

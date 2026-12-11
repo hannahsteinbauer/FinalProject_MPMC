@@ -4,7 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import at.ustp.mp_mc.common.theme.MPMCSampleTheme
+import at.ustp.mp_mc.common.theme.MPMCArtelierTheme
 import okhttp3.OkHttpClient
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
@@ -35,7 +35,7 @@ class MainActivity : ComponentActivity() {
 
         enableEdgeToEdge()
         setContent {
-            MPMCSampleTheme {
+            MPMCArtelierTheme() {
                 MainScreen(vmFactory = mainVmFactory)
             }
         }
