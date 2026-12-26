@@ -42,6 +42,7 @@ dependencies {
     implementation(libs.androidx.compose.runtime)
     implementation(libs.androidx.lifecycle.viewmodel.ktx)
     implementation(libs.androidx.material3)
+    implementation(libs.androidx.sqlite.bundled)
     implementation(libs.firebase.annotations)
 
     val room_version = "3.0.3"

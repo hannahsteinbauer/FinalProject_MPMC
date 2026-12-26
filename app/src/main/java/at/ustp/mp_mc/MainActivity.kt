@@ -14,9 +14,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // Instantiate dependencies
-        val db = newAppDatabase(this)
-
+        // --- API (V&A museum) ---
         val client = OkHttpClient.Builder()
             .connectTimeout(30, TimeUnit.SECONDS)
             .readTimeout(30, TimeUnit.SECONDS)
@@ -24,22 +22,21 @@ class MainActivity : ComponentActivity() {
 
         val vamRetrofit = Retrofit.Builder()
             .baseUrl("https://api.vam.ac.uk/v2/")
+            .client(client)
             .addConverterFactory(GsonConverterFactory.create())
             .build()
-        val vamApi = vamRetrofit.create(VamApi::class.java)
+        val artRepo = ArtRepo(vamRetrofit.create(VamApi::class.java))
 
-        val artRepo = ArtRepo(vamApi)
+        // --- Folder database (one single instance for the whole app) ---
+        val folderRepo = FolderRepo(FolderDbProvider.get(this).folderDao())
 
-        val favouriteRepo = FavouriteRepo(db.favorites())
-        val mainVmFactory = MainViewModel.Companion.Factory(favouriteRepo, artRepo)
+        val vmFactory = MainViewModel.Companion.Factory(artRepo, folderRepo)
 
         enableEdgeToEdge()
         setContent {
-            MPMCArtelierTheme() {
-                MainScreen(vmFactory = mainVmFactory)
+            MPMCArtelierTheme {
+                MainScreen(vmFactory = vmFactory)
             }
         }
-
-
     }
 }
